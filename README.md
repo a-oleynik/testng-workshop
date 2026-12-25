@@ -551,6 +551,7 @@ the order in which TestNG schedules them.
 - **`ITestListener`** ([`MyTestListener`](src/main/java/com/oleynik/qa/workshop/testng/listeners/MyTestListener.java)) — react to test start, success, failure, and skip events. Ideal for screenshot capture on failure.
 - **`IInvokedMethodListener`** ([`MyMethodListener`](src/main/java/com/oleynik/qa/workshop/testng/listeners/MyMethodListener.java)) — intercept every method invocation (including `@Before*` / `@After*`).
 - **`TestListenerAdapter`** ([`MyExtendedTestListener`](src/main/java/com/oleynik/qa/workshop/testng/listeners/MyExtendedTestListener.java)) — extend the adapter and override only the callbacks you need.
+
 Register the listeners shown here with `@Listeners` on a test class, as in
 `@Listeners(MyTestListener.class)`, or in the `<listeners>` block of `testng.xml`.
 
