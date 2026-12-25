@@ -211,7 +211,6 @@ target/                              # Generated Maven output
 ├── classes/                         # Compiled shared utilities, models, and listeners
 ├── reports/
 │   └── surefire.html                # Standalone surefire-report:report output
-├── site/                            # Maven project website after site
 ├── surefire-reports/
 │   ├── emailable-report.html        # TestNG emailable report
 │   ├── index.html                   # TestNG HTML report after Maven test
@@ -384,29 +383,31 @@ Mark tests as `Smoke` or `Regression` and run subsets from the command line or v
 
 See `@BeforeSuite` / `@AfterSuite` run once around the entire suite, and `@BeforeTest` / `@AfterTest` run once per `<test>` block in a `testng.xml` file. Having seen XML suites in step 10, the distinction between `@BeforeTest` and `@BeforeClass` now makes full sense — and this topic bridges directly into the Advanced Learning Path section.
 
-### 12. Surefire HTML Report Generation
+### 12. Generate HTML test reports
 
-```bash
-./mvnw clean surefire-report:report
-./gradlew clean test
-# or
-./mvnw clean site
-./gradlew clean test
-```
-
-> Maven Surefire Report output: `target/reports/surefire.html` for `surefire-report:report`
-> (current standalone-plugin default). Maven Site uses `target/site/`;
-> Gradle HTML test reports use `build/reports/tests/test/index.html`.
-
-For this test-only project, `./gradlew clean test` provides the test-report equivalent
-of either Maven command above. It does not generate the Maven project website.
-
-**Run all workshop tests:**
+**Maven with TestNG reports**
 
 ```bash
 ./mvnw clean test
+```
+
+Open `target/surefire-reports/index.html` or `target/surefire-reports/emailable-report.html`.
+
+**Maven with the Surefire HTML report**
+
+```bash
+./mvnw clean surefire-report:report
+```
+
+This command runs the tests and generates `target/reports/surefire.html`.
+
+**Gradle HTML test report**
+
+```bash
 ./gradlew clean test
 ```
+
+Open `build/reports/tests/test/index.html`.
 
 [⬆ Back to Table of Contents](#-table-of-contents)
 
@@ -637,14 +638,15 @@ selected XML file invalidates the suite task's up-to-date result.
 ./gradlew clean test
 ```
 
-> Reports are written to:
->
-> - Surefire report: `target/surefire-reports/index.html`
-> - TestNG emailable report: `target/surefire-reports/emailable-report.html`
+| HTML report | Path |
+|-------------|------|
+| TestNG (Maven) | `target/surefire-reports/index.html` |
+| TestNG emailable (Maven) | `target/surefire-reports/emailable-report.html` |
+| Gradle | `build/reports/tests/test/index.html` |
 
-Gradle writes its HTML report to `build/reports/tests/test/index.html` and XML
-results to `build/test-results/test/`. Maven outputs to `target/`; Gradle outputs
-to `build/`. Each build compiles and tests the shared sources independently.
+Gradle writes XML results to `build/test-results/test/`. Maven writes its output
+to `target/` and Gradle writes to `build/`. Each build compiles and tests the
+shared sources independently.
 Gradle's `test` task can be up-to-date on repeat runs; use `clean test` or
 `test --rerun-tasks` to force execution. The paired commands below show both build tools.
 The examples use Bash syntax (Linux/macOS or Git Bash on Windows). Simple
@@ -722,37 +724,38 @@ methods except those also assigned to Smoke:
 ./gradlew clean suiteTest -Psuite=src/test/resources/testng1.xml
 ```
 
-### Compile, test, package, and install to local repo
+### Compile tests without running them
 
 ```bash
-./mvnw clean install
-./gradlew clean build publishToMavenLocal
+./mvnw clean test-compile
+./gradlew clean testClasses
 ```
 
-The Gradle `maven-publish` plugin publishes the Java component (JAR and POM) to
-the local Maven repository with the same `com.oleynik.qa.workshop:testng-examples:2.0-SNAPSHOT`
-coordinates as Maven. `build` runs verification before local publication.
+### Generate HTML test reports
 
-### Skip tests (compile + package + install to local repo without running tests)
+**Maven with TestNG reports**
 
 ```bash
-./mvnw clean install -DskipTests
-./gradlew clean build testClasses publishToMavenLocal -x test
+./mvnw clean test
 ```
 
-`testClasses` still compiles the tests, matching Maven's `-DskipTests` behavior.
-Neither command executes the tests.
+Open `target/surefire-reports/index.html` or `target/surefire-reports/emailable-report.html`.
 
-### Generate Surefire HTML report (quick)
+**Maven with the Surefire HTML report**
 
 ```bash
 ./mvnw clean surefire-report:report
+```
+
+Open `target/reports/surefire.html`.
+
+**Gradle HTML test report**
+
+```bash
 ./gradlew clean test
 ```
 
-> Surefire report is written to:
->
-> - Surefire report: `target/reports/surefire.html`
+Open `build/reports/tests/test/index.html`.
 
 ### Enable full debug logging for troubleshooting
 
