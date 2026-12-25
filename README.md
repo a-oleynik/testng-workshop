@@ -242,34 +242,34 @@ settings.gradle                      # Gradle project name
 
 | Package / folder  | Feature demonstrated                                                                                                                        | Test class(es)                                                  |
 |-------------------|---------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------|
-| `general`         | Basic assertions (`assertEquals`, `assertTrue`, `assertNull`, `assertSame`, …)                                                              | `AssertTest`                                                    |
-| `general`         | Exception testing (`expectedExceptions`, `expectedExceptionsMessageRegExp`)                                                                 | `ExceptionTest`                                                 |
-| `general`         | Test lifecycle (`@BeforeSuite`, `@AfterSuite`, `@BeforeClass`, `@AfterClass`, `@BeforeTest`, `@AfterTest`, `@BeforeMethod`, `@AfterMethod`) | `LifecycleTest`                                                 |
-| `fixtures`        | Fresh Fixture, Shared Fixture, Inline Setup, and Implicit Setup                                                                             | `InlineFixtureTest`, `ImplicitFixtureTest`, `SharedFixtureTest` |
-| `general`         | Hamcrest matchers                                                                                                                           | `HamcrestTest`                                                  |
-| `general`         | Timeouts (`timeOut` attribute on `@Test`)                                                                                                   | `TimeoutTest`                                                   |
-| `general`         | Disabling & skipping tests (`enabled = false`, `SkipException`)                                                                             | `DisabledTest`                                                  |
-| `general`         | Test descriptions (`description` attribute on `@Test`)                                                                                      | `DescriptionTest`                                               |
-| `group/asserts`   | Soft assertions (`SoftAssert`)                                                                                                              | `SoftAssertTest`                                                |
-| `conditional`     | Assumptions via AssertJ (`assumeThat`) per method                                                                                           | `AssumeTest`                                                    |
-| `conditional`     | Assumptions in `@BeforeClass` to skip entire class                                                                                          | `AssumeBeforeClassTest`                                         |
-| `ddt`             | Static inline `@DataProvider`                                                                                                               | `StaticDataProviderTest`                                        |
-| `ddt`             | Dynamic CSV-file `@DataProvider` (Iterator-based)                                                                                           | `DynamicDataProviderTest`                                       |
-| `ddt`             | External `@DataProvider` class (`dataProviderClass`)                                                                                        | `OuterDataProviderTest`                                         |
-| `nested`          | Inner test classes grouped under a parent class                                                                                             | `NestedTest`                                                    |
-| `grouping`        | Groups (`@Test(groups = …)`), `@BeforeGroups`, `@AfterGroups`                                                                               | `GroupTest`                                                     |
-| `dependencies`    | Method & group dependencies (`dependsOnMethods`, `dependsOnGroups`)                                                                         | `DependenciesTest`                                              |
-| `execution/order` | Test execution ordering via `priority` attribute                                                                                            | `ExecutionOrderTest`                                            |
-| `suites`          | Suite lifecycle annotations (`@BeforeSuite`, `@AfterSuite`)                                                                                 | `SuiteAnnotationsTest`                                          |
-| `suites`          | Test-block lifecycle annotations (`@BeforeTest`, `@AfterTest`)                                                                              | `TestAnnotationsTest`                                           |
-| `suites`          | `ISuiteListener` — suite-scoped setup/teardown via listener                                                                                 | `SuiteListenerTest`                                             |
-| `suites`          | `IExecutionListener` — execution-wide lifecycle (registrable via `@Listeners`, XML, or `ServiceLoader`)                                     | `ExecutionListenerTest`                                         |
-| `listeners`       | `ITestListener` — observe test start, success, failure, skip                                                                                | `TestListenerTest`                                              |
-| `listeners`       | `IInvokedMethodListener` — intercept before/after every method invocation                                                                   | `MethodListenerTest`                                            |
-| `listeners`       | `TestListenerAdapter` — extend the adapter and override only the callbacks you need                                                         | `TestListenerTest`                                              |
-| `retry`           | Retry with `IRetryAnalyzer` + custom `@Retries` annotation                                                                                  | `RetryTest`                                                     |
-| `retry`           | Retry with `IAnnotationTransformer` (`RetryTransformer`) applied globally via XML                                                           | `RetryTransformerTest`                                          |
-| `repeat`          | Repeated execution (`invocationCount` attribute on `@Test`)                                                                                 | `RepeatedTest`                                                  |
+| `general`         | Basic assertions (`assertEquals`, `assertTrue`, `assertNull`, `assertSame`, …)                                                              | [`AssertTest`](src/test/java/com/oleynik/qa/workshop/testng/general/AssertTest.java) |
+| `general`         | Exception testing (`expectedExceptions`, `expectedExceptionsMessageRegExp`)                                                                 | [`ExceptionTest`](src/test/java/com/oleynik/qa/workshop/testng/general/ExceptionTest.java) |
+| `general`         | Test lifecycle (`@BeforeSuite`, `@AfterSuite`, `@BeforeClass`, `@AfterClass`, `@BeforeTest`, `@AfterTest`, `@BeforeMethod`, `@AfterMethod`) | [`LifecycleTest`](src/test/java/com/oleynik/qa/workshop/testng/general/LifecycleTest.java) |
+| `fixtures`        | Fresh Fixture, Shared Fixture, Inline Setup, and Implicit Setup                                                                             | [`InlineFixtureTest`](src/test/java/com/oleynik/qa/workshop/testng/fixtures/InlineFixtureTest.java), [`ImplicitFixtureTest`](src/test/java/com/oleynik/qa/workshop/testng/fixtures/ImplicitFixtureTest.java), [`SharedFixtureTest`](src/test/java/com/oleynik/qa/workshop/testng/fixtures/SharedFixtureTest.java) |
+| `general`         | Hamcrest matchers                                                                                                                           | [`HamcrestTest`](src/test/java/com/oleynik/qa/workshop/testng/general/HamcrestTest.java) |
+| `general`         | Timeouts (`timeOut` attribute on `@Test`)                                                                                                   | [`TimeoutTest`](src/test/java/com/oleynik/qa/workshop/testng/general/TimeoutTest.java) |
+| `general`         | Disabling & skipping tests (`enabled = false`, `SkipException`)                                                                             | [`DisabledTest`](src/test/java/com/oleynik/qa/workshop/testng/general/DisabledTest.java) |
+| `general`         | Test descriptions (`description` attribute on `@Test`)                                                                                      | [`DescriptionTest`](src/test/java/com/oleynik/qa/workshop/testng/general/DescriptionTest.java) |
+| `group/asserts`   | Soft assertions (`SoftAssert`)                                                                                                              | [`SoftAssertTest`](src/test/java/com/oleynik/qa/workshop/testng/group/asserts/SoftAssertTest.java) |
+| `conditional`     | Assumptions via AssertJ (`assumeThat`) per method                                                                                           | [`AssumeTest`](src/test/java/com/oleynik/qa/workshop/testng/conditional/AssumeTest.java) |
+| `conditional`     | Assumptions in `@BeforeClass` to skip entire class                                                                                          | [`AssumeBeforeClassTest`](src/test/java/com/oleynik/qa/workshop/testng/conditional/AssumeBeforeClassTest.java) |
+| `ddt`             | Static inline `@DataProvider`                                                                                                               | [`StaticDataProviderTest`](src/test/java/com/oleynik/qa/workshop/testng/ddt/StaticDataProviderTest.java) |
+| `ddt`             | Dynamic CSV-file `@DataProvider` (Iterator-based)                                                                                           | [`DynamicDataProviderTest`](src/test/java/com/oleynik/qa/workshop/testng/ddt/DynamicDataProviderTest.java) |
+| `ddt`             | External `@DataProvider` class (`dataProviderClass`)                                                                                        | [`OuterDataProviderTest`](src/test/java/com/oleynik/qa/workshop/testng/ddt/OuterDataProviderTest.java) |
+| `nested`          | Inner test classes grouped under a parent class                                                                                             | [`NestedTest`](src/test/java/com/oleynik/qa/workshop/testng/nested/NestedTest.java) |
+| `grouping`        | Groups (`@Test(groups = …)`), `@BeforeGroups`, `@AfterGroups`                                                                               | [`GroupTest`](src/test/java/com/oleynik/qa/workshop/testng/grouping/GroupTest.java) |
+| `dependencies`    | Method & group dependencies (`dependsOnMethods`, `dependsOnGroups`)                                                                         | [`DependenciesTest`](src/test/java/com/oleynik/qa/workshop/testng/dependencies/DependenciesTest.java) |
+| `execution/order` | Test execution ordering via `priority` attribute                                                                                            | [`ExecutionOrderTest`](src/test/java/com/oleynik/qa/workshop/testng/execution/order/ExecutionOrderTest.java) |
+| `suites`          | Suite lifecycle annotations (`@BeforeSuite`, `@AfterSuite`)                                                                                 | [`SuiteAnnotationsTest`](src/test/java/com/oleynik/qa/workshop/testng/suites/SuiteAnnotationsTest.java) |
+| `suites`          | Test-block lifecycle annotations (`@BeforeTest`, `@AfterTest`)                                                                              | [`TestAnnotationsTest`](src/test/java/com/oleynik/qa/workshop/testng/suites/TestAnnotationsTest.java) |
+| `suites`          | `ISuiteListener` — suite-scoped setup/teardown via listener                                                                                 | [`SuiteListenerTest`](src/test/java/com/oleynik/qa/workshop/testng/suites/SuiteListenerTest.java) |
+| `suites`          | `IExecutionListener` — execution-wide lifecycle (registrable via `@Listeners`, XML, or `ServiceLoader`)                                     | [`ExecutionListenerTest`](src/test/java/com/oleynik/qa/workshop/testng/suites/ExecutionListenerTest.java) |
+| `listeners`       | `ITestListener` — observe test start, success, failure, skip                                                                                | [`TestListenerTest`](src/test/java/com/oleynik/qa/workshop/testng/listeners/TestListenerTest.java) |
+| `listeners`       | `IInvokedMethodListener` — intercept before/after every method invocation                                                                   | [`MethodListenerTest`](src/test/java/com/oleynik/qa/workshop/testng/listeners/MethodListenerTest.java) |
+| `listeners`       | `TestListenerAdapter` — extend the adapter and override only the callbacks you need                                                         | [`TestListenerTest`](src/test/java/com/oleynik/qa/workshop/testng/listeners/TestListenerTest.java) |
+| `retry`           | Retry with `IRetryAnalyzer` + custom `@Retries` annotation                                                                                  | [`RetryTest`](src/test/java/com/oleynik/qa/workshop/testng/retry/RetryTest.java) |
+| `retry`           | Retry with `IAnnotationTransformer` ([`RetryTransformer`](src/main/java/com/oleynik/qa/workshop/testng/listeners/RetryTransformer.java)) applied globally via XML                                                           | [`RetryTransformerTest`](src/test/java/com/oleynik/qa/workshop/testng/retry/RetryTransformerTest.java) |
+| `repeat`          | Repeated execution (`invocationCount` attribute on `@Test`)                                                                                 | [`RepeatedTest`](src/test/java/com/oleynik/qa/workshop/testng/repeat/RepeatedTest.java) |
 
 [⬆ Back to Table of Contents](#-table-of-contents)
 
@@ -335,55 +335,67 @@ the matching `@After*` callback.
 ./gradlew clean test --tests "InlineFixtureTest" --tests "ImplicitFixtureTest" --tests "SharedFixtureTest"
 ```
 
-### 4. Exception testing
-
-[`ExceptionTest`](src/test/java/com/oleynik/qa/workshop/testng/general/ExceptionTest.java)
-
-Use `expectedExceptions` and `expectedExceptionsMessageRegExp` on `@Test` to assert thrown exceptions.
-
-### 5. Disabling & skipping tests
+### 4. Disabling & skipping tests
 
 [`DisabledTest`](src/test/java/com/oleynik/qa/workshop/testng/general/DisabledTest.java)
 
 Disable tests with `@Test(enabled = false)` or skip them dynamically by throwing `SkipException`.
 
-### 6. Test descriptions
+### 5. Test descriptions
 
 [`DescriptionTest`](src/test/java/com/oleynik/qa/workshop/testng/general/DescriptionTest.java)
 
 Add human-readable descriptions to tests with `@Test(description = "…")` for better report output.
 
-### 7. Soft assertions
+### 6. Soft assertions
 
 [`SoftAssertTest`](src/test/java/com/oleynik/qa/workshop/testng/group/asserts/SoftAssertTest.java)
 
 Collect all assertion failures with `SoftAssert` before reporting — no early bail-out.
 
-### 8. Assumptions
-
-[`AssumeTest`](src/test/java/com/oleynik/qa/workshop/testng/conditional/AssumeTest.java)
-
-Skip tests dynamically when preconditions aren't met using AssertJ's `assumeThat`.
-
-### 9. Parameterized tests
+### 7. Parameterized tests
 
 [`StaticDataProviderTest`](src/test/java/com/oleynik/qa/workshop/testng/ddt/StaticDataProviderTest.java)
 
 Drive one test method with multiple data rows using an inline `@DataProvider`.
 
-### 10. Groups
+### 8. Groups
 
 [`GroupTest`](src/test/java/com/oleynik/qa/workshop/testng/grouping/GroupTest.java)
 
 Mark tests as `Smoke` or `Regression` and run subsets from the command line or via XML suites.
 
-### 11. Suite & test-block lifecycle
+### 9. Exception testing
+
+[`ExceptionTest`](src/test/java/com/oleynik/qa/workshop/testng/general/ExceptionTest.java)
+
+Use `expectedExceptions` and `expectedExceptionsMessageRegExp` on `@Test` to assert thrown exceptions.
+
+### 10. Timeouts
+
+[`TimeoutTest`](src/test/java/com/oleynik/qa/workshop/testng/general/TimeoutTest.java)
+
+Limit the execution time of a test method with the `timeOut` attribute of
+`@Test`. The timeout is specified in milliseconds.
+
+### 11. Assumptions
+
+[`AssumeTest`](src/test/java/com/oleynik/qa/workshop/testng/conditional/AssumeTest.java)
+
+Skip tests dynamically when preconditions aren't met using AssertJ's `assumeThat`.
+
+[`AssumeBeforeClassTest`](src/test/java/com/oleynik/qa/workshop/testng/conditional/AssumeBeforeClassTest.java)
+
+Check a shared precondition in `@BeforeClass` to skip all tests in the class
+when the precondition is not met.
+
+### 12. Suite & test-block lifecycle
 
 [`SuiteAnnotationsTest`](src/test/java/com/oleynik/qa/workshop/testng/suites/SuiteAnnotationsTest.java), [`TestAnnotationsTest`](src/test/java/com/oleynik/qa/workshop/testng/suites/TestAnnotationsTest.java)
 
-See `@BeforeSuite` / `@AfterSuite` run once around the entire suite, and `@BeforeTest` / `@AfterTest` run once per `<test>` block in a `testng.xml` file. Having seen XML suites in step 10, the distinction between `@BeforeTest` and `@BeforeClass` now makes full sense — and this topic bridges directly into the Advanced Learning Path section.
+See `@BeforeSuite` / `@AfterSuite` run once around the entire suite, and `@BeforeTest` / `@AfterTest` run once per `<test>` block in a `testng.xml` file. The XML suites introduced in step 8 provide the context for the distinction between `@BeforeTest` and `@BeforeClass`.
 
-### 12. Generate HTML test reports
+### 13. Generate HTML test reports
 
 **Maven with TestNG reports**
 
@@ -558,7 +570,14 @@ Run the transformer-based retry suite:
 ./gradlew clean suiteTest -Psuite=src/test/resources/testngretrylistener.xml
 ```
 
-### 10. Parallel Execution
+### 10. Repeated Execution
+
+[`RepeatedTest`](src/test/java/com/oleynik/qa/workshop/testng/repeat/RepeatedTest.java)
+
+Run the same test method multiple times using the `invocationCount` attribute
+of `@Test`.
+
+### 11. Parallel Execution
 
 Configured globally in `pom.xml` via Surefire:
 
@@ -590,7 +609,7 @@ test {
 controls the method threads inside that JVM. Gradle's `--max-workers` limits
 Gradle task workers separately; it does not set the TestNG thread count.
 
-### 11. TestNG XML Suites
+### 12. TestNG XML Suites
 
 All suite XML files live in `src/test/resources/`. They demonstrate:
 
@@ -794,8 +813,8 @@ Open `build/reports/tests/test/index.html`.
 | OpenCSV                            | `5.12.0`     |
 | SLF4J                              | `2.0.20`     |
 | Maven Surefire Plugin              | `3.5.6`      |
-| Maven Wrapper (Maven distribution) | `3.9.12`     |
-| Gradle Wrapper                     | `9.6.0`      |
+| Maven (via Wrapper)                | `3.9.12`     |
+| Gradle (via Wrapper)               | `9.6.0`      |
 | Java `--release`                   | `21`         |
 
 [⬆ Back to Table of Contents](#-table-of-contents)
