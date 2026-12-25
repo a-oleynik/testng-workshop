@@ -448,7 +448,7 @@ IExecutionListener.onExecutionFinish()
 
 **`@BeforeTest` / `@AfterTest`** (`TestAnnotationsTest`) fire once per `<test>` XML element — coarser than `@BeforeClass` but finer than `@BeforeSuite`. They are TestNG-specific and have no direct JUnit 5 counterpart.
 
-**`IExecutionListener`** extends `ITestNGListener`, so it can be registered via `@Listeners` on a test class, in the `<listeners>` block of a `testng.xml`, or auto-detected via `ServiceLoader`. TestNG ignores `IAnnotationTransformer` registrations made via `@Listeners` because it needs the transformer before it processes annotations. This Workshop uses XML registration for `MyExecutionListener` so it reliably wraps every suite in the demo run:
+**`IExecutionListener`** can be registered via `@Listeners` on a test class, in the `<listeners>` block of `testng.xml`, or via `ServiceLoader`. This Workshop uses XML registration for `MyExecutionListener` so it reliably wraps every suite in the demo run:
 
 ```xml
 <suite name="SuitesDemo" parallel="none">
@@ -534,12 +534,17 @@ the order in which TestNG schedules them.
 - **`ITestListener`** (`MyTestListener`) — react to test start, success, failure, and skip events. Ideal for screenshot capture on failure.  
 - **`IInvokedMethodListener`** (`MyMethodListener`) — intercept every method invocation (including `@Before*` / `@After*`).  
 - **`TestListenerAdapter`** (`MyExtendedTestListener`) — extend the adapter and override only the callbacks you need.  
-Attach listeners declaratively with `@Listeners(value = MyTestListener.class)` or globally via a `testng.xml` `<listeners>` block.
+Register the listeners shown here with `@Listeners` on a test class, as in
+`@Listeners(MyTestListener.class)`, or in the `<listeners>` block of `testng.xml`.
 
 ### 9. Retry Strategies
 
 `RetryTest` — `IRetryAnalyzer` + custom `@Retries(limit = N)` annotation applied per test method  
 `RetryTransformerTest` — `IAnnotationTransformer` (`RetryTransformer`) injects `RetryAnalyzer` globally for every test in the suite without touching test source code  
+
+TestNG ignores `IAnnotationTransformer` registrations made via `@Listeners`
+because it needs the transformer before processing annotations. This example
+registers `RetryTransformer` in `testngretrylistener.xml`.
 
 Run the transformer-based retry suite:
 

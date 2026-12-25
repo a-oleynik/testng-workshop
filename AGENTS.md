@@ -169,7 +169,8 @@ src/test/resources/
 | Rule                                                                                      | Why                                                                                                                     |
 |-------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
 | Do **not** use `@org.junit.jupiter.api.Test`                                              | This project is TestNG-only                                                                                             |
-| `IExecutionListener` can be registered via `@Listeners`, `testng.xml`, or `ServiceLoader` | It implements `ITestNGListener`; the "XML only" exception applies to `IAnnotationTransformer`, not `IExecutionListener` |
+| `IExecutionListener` can be registered via `@Listeners`, `testng.xml`, or `ServiceLoader` | It observes the start and finish of the entire TestNG execution                                                         |
+| TestNG ignores `IAnnotationTransformer` registrations made via `@Listeners`               | TestNG needs the transformer before processing annotations. The retry demo registers it in `testngretrylistener.xml`    |
 | `ISuiteListener` can be registered either way                                             | Via `@Listeners` on a class or in `testng.xml` `<listeners>` block                                                      |
 | `@Retries` is a custom annotation                                                         | It is read by `RetryAnalyzer` via reflection — not natively by TestNG                                                   |
 | Do not add static mutable state to test classes                                           | `parallel=methods`, `threadCount=3` is active by default in `pom.xml`                                                   |

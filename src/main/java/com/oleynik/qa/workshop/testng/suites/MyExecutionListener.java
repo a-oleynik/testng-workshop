@@ -21,11 +21,9 @@ import org.testng.IExecutionListener;
  * attached via the {@code @Listeners} annotation on a test class, declared
  * in the {@code <listeners>} block of a {@code testng.xml} suite file, or
  * auto-detected via {@code ServiceLoader}
- * ({@code META-INF/services/org.testng.ITestNGListener}). The
- * "XML only, {@code @Listeners} is ignored" restriction applies to
- * {@code IAnnotationTransformer}, not to {@code IExecutionListener}.
- * This Workshop registers it in {@code testngsuites.xml} so it reliably
- * wraps every suite in the demo run — see {@code testngsuites.xml}.
+ * ({@code META-INF/services/org.testng.ITestNGListener}).
+ * The demo registers it alongside {@code MySuiteListener} in
+ * {@code testngsuites.xml}.
  *
  * <h2>Lifecycle callback order</h2>
  * <pre>

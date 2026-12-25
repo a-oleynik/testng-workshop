@@ -25,11 +25,8 @@ import org.testng.annotations.Test;
  * {@code ITestNGListener}, so — like most TestNG listeners — it can be
  * registered via the {@code @Listeners} annotation on a test class, in the
  * {@code <listeners>} block of a {@code testng.xml} suite file, or
- * auto-detected via {@code ServiceLoader}. (The "XML only" restriction
- * applies to {@code IAnnotationTransformer}, not to this interface.) This
- * Workshop registers it in {@code testngsuites.xml} for suite-wide coverage.
- * Run this test through the provided {@code testngsuites.xml} to observe
- * the listener output:
+ * auto-detected via {@code ServiceLoader}. The demo registers it in
+ * {@code testngsuites.xml}. Run that suite to observe the listener output:
  *
  * <pre>
  * ./mvnw clean test -Dsurefire.suiteXmlFiles=src/test/resources/testngsuites.xml

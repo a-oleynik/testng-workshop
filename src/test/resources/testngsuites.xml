@@ -8,12 +8,9 @@
       2. ISuiteListener (MySuiteListener)         → SuiteListenerTest
       3. IExecutionListener (MyExecutionListener) → ExecutionListenerTest
 
-    IExecutionListener is registered here in the <listeners> block for
-    convenience and guaranteed suite-wide coverage; it extends
-    ITestNGListener, so it could also be attached via @Listeners on a test
-    class or auto-detected via ServiceLoader (the "XML only" restriction
-    applies to IAnnotationTransformer, not to IExecutionListener).
-    ISuiteListener can be registered either way — here for global coverage.
+    Both listeners are registered in the <listeners> block for this demo.
+    They can also be registered via @Listeners on a test class or via
+    ServiceLoader.
 
     Run with:
         mvn clean test -Dsurefire.suiteXmlFiles=src/test/resources/testngsuites.xml
