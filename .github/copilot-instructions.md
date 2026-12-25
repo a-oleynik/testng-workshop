@@ -17,7 +17,9 @@ It is the companion code for the IT Talk _"JUnit 6 vs TestNG 7"_.
 | OpenCSV               | 5.12.0  |
 | SLF4J                 | 2.0.20  |
 | Maven Surefire Plugin | 3.5.6   |
-| Build tool            | Maven   |
+| Build tools           | Maven and Gradle (wrappers included) |
+
+Keep dependency versions aligned between `pom.xml` and `build.gradle`.
 
 ## Documentation structure ordering
 
@@ -144,8 +146,19 @@ mvn clean test -Dsurefire.suiteXmlFiles=src/test/resources/testng1.xml
 
 # Maven Wrapper (no local Maven required)
 ./mvnw clean test        # Linux/macOS
-mvnw.cmd clean test      # Windows
+.\mvnw.cmd clean test    # Windows PowerShell
 ```
+
+Always run `mvn clean test` after code changes. Gradle is an additional option; in Windows PowerShell:
+
+```powershell
+.\gradlew.bat clean test
+.\gradlew.bat test '-PincludeGroups=Smoke,Regression'
+.\gradlew.bat test '-PexcludeGroups=Smoke'
+.\gradlew.bat suiteTest '-Psuite=src/test/resources/testngsuites.xml'
+```
+
+On Linux and macOS, use `./gradlew` instead. The Gradle `test` task uses method parallelism with three threads; `suiteTest` lets the selected XML suite control its own settings, including parallelism. Maven reports are at `target/surefire-reports/index.html`; Gradle reports are at `build/reports/tests/test/index.html` and `build/reports/tests/suiteTest/index.html`. See `README.md` and `build.gradle` for more options.
 
 ## Task Recipes
 

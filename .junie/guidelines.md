@@ -20,7 +20,9 @@ Related project: [JUnit Workshop](https://github.com/a-oleynik/junit-workshop) f
 - **OpenCSV** 5.12.0 (CSV-based data providers)
 - **SLF4J** 2.0.20
 - **Maven Surefire Plugin** 3.5.6
-- **Build**: Maven (wrapper included: `mvnw` / `mvnw.cmd`)
+- **Build**: Maven and Gradle (wrappers included: `mvnw` / `mvnw.cmd` and `gradlew` / `gradlew.bat`)
+
+Keep dependency versions aligned between `pom.xml` and `build.gradle`.
 
 ---
 
@@ -151,12 +153,23 @@ mvn clean test -Dsurefire.suiteXmlFiles=src/test/resources/testngsuites.xml
 
 # Maven Wrapper (no local Maven required)
 ./mvnw clean test        # Linux / macOS
-mvnw.cmd clean test      # Windows
+.\mvnw.cmd clean test    # Windows PowerShell
 
 # HTML report
 mvn clean test
 # → target/surefire-reports/index.html
 ```
+
+Always run `mvn clean test` after code changes. Gradle is an additional option; in Windows PowerShell:
+
+```powershell
+.\gradlew.bat clean test
+.\gradlew.bat test '-PincludeGroups=Smoke,Regression'
+.\gradlew.bat test '-PexcludeGroups=Smoke'
+.\gradlew.bat suiteTest '-Psuite=src/test/resources/testngsuites.xml'
+```
+
+On Linux and macOS, use `./gradlew` instead. The Gradle `test` task uses method parallelism with three threads; `suiteTest` lets the selected XML suite control its own settings, including parallelism. Reports are at `build/reports/tests/test/index.html` and `build/reports/tests/suiteTest/index.html`. See `README.md` and `build.gradle` for more options.
 
 ---
 
