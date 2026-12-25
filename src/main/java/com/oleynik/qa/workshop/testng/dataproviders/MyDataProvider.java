@@ -13,6 +13,10 @@ import java.util.Arrays;
 import java.util.List;
 
 public class MyDataProvider {
+    private MyDataProvider() {
+        /* This utility class should not be instantiated */
+    }
+
     @DataProvider(name = "factorialFromFile")
     public static Object[][] factorialDataFromFile(Method method) {
         try {

@@ -97,8 +97,11 @@ public void my_test() { ... }
 
 ### External data provider
 ```java
-@Test(dataProvider = "myData", dataProviderClass = MyDataProvider.class)
-public void my_test(int a, int b, int expected) { ... }
+@Test(dataProvider = "factorialFromFile", dataProviderClass = MyDataProvider.class)
+@DataSource(path = "src/test/resources/numbers.csv")
+void factorial_test(long input, long expected) {
+    Assert.assertEquals(Factorial.factorial(input), expected);
+}
 ```
 
 ### Listener registration
@@ -160,7 +163,7 @@ mvnw.cmd clean test      # Windows
 
 1. Inline `@DataProvider`: add `@DataProvider(name = "…")` method and `Object[][]` rows in the same class.
 2. CSV-based: add rows to `src/test/resources/numbers.csv`, use `DynamicDataProviderTest` as reference.
-3. External provider: annotate with `@Test(dataProvider = "myData", dataProviderClass = MyDataProvider.class)`.
+3. External provider: use `@Test(dataProvider = "factorialFromFile", dataProviderClass = MyDataProvider.class)` and `@DataSource(path = "src/test/resources/numbers.csv")`; see `OuterDataProviderTest`.
 4. Verify: `mvn clean test -Dtest=<ClassName>`.
 
 ### Add a new listener

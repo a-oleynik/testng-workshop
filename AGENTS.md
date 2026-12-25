@@ -194,9 +194,10 @@ void retry_equals_division_test() {
 
 ### External data provider
 ```java
-@Test(dataProvider = "myData", dataProviderClass = MyDataProvider.class)
-void factorial_test(int input, long expected) {
-    Assert.assertEquals(Factorial.compute(input), expected);
+@Test(dataProvider = "factorialFromFile", dataProviderClass = MyDataProvider.class)
+@DataSource(path = "src/test/resources/numbers.csv")
+void factorial_test(long input, long expected) {
+    Assert.assertEquals(Factorial.factorial(input), expected);
 }
 ```
 
