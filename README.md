@@ -3,7 +3,7 @@
 [![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://www.oracle.com/java/)
 [![Maven](https://img.shields.io/badge/Maven-3.9+-blue.svg)](https://maven.apache.org/)
 [![Gradle](https://img.shields.io/badge/Gradle-9.6.0-02303A.svg)](https://gradle.org/)
-[![TestNG](https://img.shields.io/badge/TestNG-7.12.0-green.svg)](https://testng.org/)
+[![TestNG](https://img.shields.io/badge/TestNG-7.13.0-green.svg)](https://testng.org/)
 [![AssertJ](https://img.shields.io/badge/AssertJ-3.27.7-yellowgreen.svg)](https://assertj.github.io/doc/)
 [![Hamcrest](https://img.shields.io/badge/Hamcrest-3.0-yellowgreen.svg)](https://hamcrest.org/)
 [![Lombok](https://img.shields.io/badge/Lombok-1.18.48-red.svg)](https://projectlombok.org/)
@@ -769,12 +769,12 @@ Neither command executes the tests.
 
 | Library               | Version used |
 |-----------------------|--------------|
-| TestNG                | `7.12.0`     |
+| TestNG                | `7.13.0`     |
 | AssertJ               | `3.27.7`     |
 | Hamcrest              | `3.0`        |
 | Lombok                | `1.18.48`    |
 | OpenCSV               | `5.12.0`     |
-| SLF4J                 | `2.0.18`     |
+| SLF4J                 | `2.0.20`     |
 | Maven Surefire Plugin | `3.5.6`      |
 | Gradle Wrapper        | `9.6.0`      |
 | Java `--release`      | `21`         |

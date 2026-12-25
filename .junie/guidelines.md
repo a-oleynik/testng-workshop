@@ -13,12 +13,12 @@ Related project: [JUnit Workshop](https://github.com/a-oleynik/junit-workshop) f
 ## Stack & Versions
 
 - **Java** 21 LTS
-- **TestNG** 7.12.0
+- **TestNG** 7.13.0
 - **AssertJ** 3.27.7 (used for assumptions via `assumeThat`)
 - **Hamcrest** 3.0 (test scope)
-- **Lombok** 1.18.46 (provided scope — annotation processor configured in `pom.xml`)
+- **Lombok** 1.18.48 (provided scope — annotation processor configured in `pom.xml`)
 - **OpenCSV** 5.12.0 (CSV-based data providers)
-- **SLF4J** 2.0.18
+- **SLF4J** 2.0.20
 - **Maven Surefire Plugin** 3.5.6
 - **Build**: Maven (wrapper included: `mvnw` / `mvnw.cmd`)
 
