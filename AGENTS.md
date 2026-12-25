@@ -146,7 +146,8 @@ src/test/resources/
 
 ### Assertions
 - Use `org.testng.Assert` in regular test classes (`assertEquals`, `assertTrue`, `assertNull`, …)
-- Use AssertJ `assertThat(...)` only in `HamcrestTest` and assumption tests
+- Use Hamcrest `assertThat(...)` and matchers in `HamcrestTest`
+- Use AssertJ `assumeThat(...)` in assumption tests
 - Do **not** mix assertion libraries within the same test class
 
 ### Access modifiers

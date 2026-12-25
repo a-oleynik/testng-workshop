@@ -75,7 +75,7 @@ src/test/resources/
 - **Test method names**: `snake_case` with a descriptive suffix, e.g. `assert_equals_multiplication_test`, `retry_equals_division_test`.
 - **Test class names**: `PascalCase` ending in `Test`, e.g. `AssertTest`, `RetryTransformerTest`.
 - **Production classes** (listeners, analyzers, data providers): `PascalCase`, no `Test` suffix, e.g. `MyTestListener`, `RetryAnalyzer`.
-- **Assertions**: Use `org.testng.Assert` in test classes. Use AssertJ `assertThat` in `HamcrestTest` / assumption tests. Do **not** mix assertion libraries within the same test class.
+- **Assertions**: Use `org.testng.Assert` in regular test classes, Hamcrest `assertThat` and matchers in `HamcrestTest`, and AssertJ `assumeThat` in assumption tests. Do **not** mix assertion libraries within the same test class.
 - **Lombok**: `@Builder`, `@Data`, `@AllArgsConstructor` used in model classes. Lombok must be on the annotation processor path — do not remove it from `pom.xml`.
 - **No `public` modifier** on test methods unless required (TestNG does not require it).
 - **System.out.println** is used intentionally in lifecycle and listener methods to demonstrate execution order — do not replace with a logger.
@@ -167,7 +167,7 @@ On Linux and macOS, use `./gradlew` instead. The Gradle `test` task uses method 
 1. Identify the correct package under `src/test/java/com/oleynik/qa/workshop/testng/` (see Key TestNG Patterns above).
 2. Create `<FeatureName>Test.java` — `PascalCase` + `Test` suffix.
 3. Use `org.testng.Assert` for assertions (`assertEquals`, `assertTrue`, `assertNull`, …).  
-   Use `AssertJ assertThat(...)` **only** in `HamcrestTest` / assumption tests. Do not mix libraries in one class.
+   Use Hamcrest `assertThat(...)` and matchers in `HamcrestTest`, and AssertJ `assumeThat(...)` in assumption tests. Do not mix assertion libraries in one class.
 4. Name test methods in `snake_case` ending with `_test`, e.g. `assert_equals_multiplication_test`.
 5. Do **not** add `public` to test methods — TestNG does not require it.
 6. Verify: `mvn clean test -Dtest=<ClassName>`.

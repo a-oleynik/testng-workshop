@@ -103,7 +103,8 @@ All documented directory/file trees and source-layout inventories, including lay
 
 ### Assertions
 - Use `org.testng.Assert` in regular test classes
-- Use `AssertJ assertThat(...)` only in `HamcrestTest` / assumption tests
+- Use Hamcrest `assertThat(...)` and matchers in `HamcrestTest`
+- Use AssertJ `assumeThat(...)` in assumption tests
 - Do **not** mix assertion libraries within one test class
 
 ### Lombok
