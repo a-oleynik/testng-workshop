@@ -19,13 +19,11 @@ public class MyDataProvider {
 
     @DataProvider(name = "factorialFromFile")
     public static Object[][] factorialDataFromFile(Method method) {
-        try {
-            String dataSource = getDataSourcePathFromMethod(method);
-            CSVReader csvReader = new CSVReaderBuilder(new FileReader(dataSource))
-                    .build();
+        String dataSource = getDataSourcePathFromMethod(method);
+        try (FileReader fileReader = new FileReader(dataSource);
+             CSVReader csvReader = new CSVReaderBuilder(fileReader).build()) {
             List<String[]> allData = csvReader.readAll();
-            return allData
-                    .stream()
+            return allData.stream()
                     .map(e -> Arrays.stream(e)
                             .map(num -> (Object) Long.parseLong(num))
                             .toArray())
@@ -40,7 +38,7 @@ public class MyDataProvider {
             DataSource annotation = method.getAnnotation(DataSource.class);
             return annotation.path();
         } else {
-            throw new RuntimeException("DataSource annotation is not found");
+            throw new RuntimeException("DataSource annotation is not found on " + method);
         }
     }
 }

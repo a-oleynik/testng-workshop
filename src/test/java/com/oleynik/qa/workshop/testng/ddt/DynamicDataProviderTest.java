@@ -22,10 +22,9 @@ public class DynamicDataProviderTest {
 
     @DataProvider(name = "factorialFromFile")
     public static Iterator<Object[]> factorialDataFromFile(Method method) {
-        try {
-            String dataSource = getDataSourcePathFromMethod(method);
-            CSVReader csvReader = new CSVReaderBuilder(new FileReader(dataSource))
-                    .build();
+        String dataSource = getDataSourcePathFromMethod(method);
+        try (FileReader fileReader = new FileReader(dataSource);
+             CSVReader csvReader = new CSVReaderBuilder(fileReader).build()) {
             List<String[]> allData = csvReader.readAll();
             return allData
                     .stream()
