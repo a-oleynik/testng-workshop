@@ -446,7 +446,7 @@ IExecutionListener.onExecutionFinish()
 
 > **JUnit comparison:** JUnit Platform Suite API provides `@BeforeSuite` / `@AfterSuite` for a suite entry point. Jupiter's `@BeforeAll` / `@AfterAll` and `BeforeAllCallback` / `AfterAllCallback` have class-level scope; placing them in a base class or registering an extension through ServiceLoader does not make them suite-wide.
 
-**`@BeforeTest` / `@AfterTest`** ([`TestAnnotationsTest`](src/test/java/com/oleynik/qa/workshop/testng/suites/TestAnnotationsTest.java)) fire once per `<test>` XML element — coarser than `@BeforeClass` but finer than `@BeforeSuite`. They are TestNG-specific and have no direct JUnit 5 counterpart.
+**`@BeforeTest` / `@AfterTest`** ([`TestAnnotationsTest`](src/test/java/com/oleynik/qa/workshop/testng/suites/TestAnnotationsTest.java)) fire once per `<test>` XML element — coarser than `@BeforeClass` but finer than `@BeforeSuite`. They are TestNG-specific and have no direct JUnit Jupiter counterpart.
 
 **`IExecutionListener`** can be registered via `@Listeners` on a test class, in the `<listeners>` block of `testng.xml`, or via `ServiceLoader`. This Workshop uses XML registration for [`MyExecutionListener`](src/main/java/com/oleynik/qa/workshop/testng/suites/MyExecutionListener.java) so it reliably wraps every suite in the demo run:
 
@@ -492,12 +492,14 @@ Or target a specific XML suite that filters by group:
 
 ### 3. Test Dependencies
 
-[`DependenciesTest`](src/test/java/com/oleynik/qa/workshop/testng/dependencies/DependenciesTest.java) → `dependencies/` package\
+[`DependenciesTest`](src/test/java/com/oleynik/qa/workshop/testng/dependencies/DependenciesTest.java) → `dependencies/` package
+
 Chain tests so that a downstream test is skipped (not failed) when its upstream dependency fails, using `dependsOnMethods` or `dependsOnGroups`.
 
 ### 4. CSV & External Data Providers
 
-[`DynamicDataProviderTest`](src/test/java/com/oleynik/qa/workshop/testng/ddt/DynamicDataProviderTest.java), [`OuterDataProviderTest`](src/test/java/com/oleynik/qa/workshop/testng/ddt/OuterDataProviderTest.java) → `ddt/` package\
+[`DynamicDataProviderTest`](src/test/java/com/oleynik/qa/workshop/testng/ddt/DynamicDataProviderTest.java), [`OuterDataProviderTest`](src/test/java/com/oleynik/qa/workshop/testng/ddt/OuterDataProviderTest.java) → `ddt/` package
+
 - Load test data lazily from CSV files via an `Iterator`-based `@DataProvider`. Test data lives in `src/test/resources/numbers.csv`.
 - Separate data-provider logic into a dedicated [`MyDataProvider`](src/main/java/com/oleynik/qa/workshop/testng/dataproviders/MyDataProvider.java) class and reference it with `dataProviderClass`.
 - Use the custom [`@DataSource(path = "…")`](src/main/java/com/oleynik/qa/workshop/testng/annotations/DataSource.java) annotation to bind a CSV file path to a test method at runtime.
@@ -510,7 +512,8 @@ Write expressive assertions with `assertThat`, `equalTo`, `is`, `closeTo`, `both
 
 ### 6. Nested Test Classes
 
-[`NestedTest`](src/test/java/com/oleynik/qa/workshop/testng/nested/NestedTest.java) → `nested/` package\
+[`NestedTest`](src/test/java/com/oleynik/qa/workshop/testng/nested/NestedTest.java) → `nested/` package
+
 Group related scenarios ([`Multiply`](src/test/java/com/oleynik/qa/workshop/testng/nested/NestedTest.java#L9), [`Divide`](src/test/java/com/oleynik/qa/workshop/testng/nested/NestedTest.java#L35), [`Add`](src/test/java/com/oleynik/qa/workshop/testng/nested/NestedTest.java#L53)) as public inner classes inside a parent class. Run them via `testnested.xml`:
 
 ```bash
@@ -520,7 +523,8 @@ Group related scenarios ([`Multiply`](src/test/java/com/oleynik/qa/workshop/test
 
 ### 7. Test Execution Order
 
-[`ExecutionOrderTest`](src/test/java/com/oleynik/qa/workshop/testng/execution/order/ExecutionOrderTest.java) → `execution/order/` package\
+[`ExecutionOrderTest`](src/test/java/com/oleynik/qa/workshop/testng/execution/order/ExecutionOrderTest.java) → `execution/order/` package
+
 Control test method scheduling with the `priority` attribute on `@Test`.
 TestNG schedules methods with lower values first. The default priority is `0`,
 and negative values are allowed.
@@ -530,7 +534,8 @@ the order in which TestNG schedules them.
 
 ### 8. Listeners
 
-[`TestListenerTest`](src/test/java/com/oleynik/qa/workshop/testng/listeners/TestListenerTest.java), [`MethodListenerTest`](src/test/java/com/oleynik/qa/workshop/testng/listeners/MethodListenerTest.java) → `listeners/` package\
+[`TestListenerTest`](src/test/java/com/oleynik/qa/workshop/testng/listeners/TestListenerTest.java), [`MethodListenerTest`](src/test/java/com/oleynik/qa/workshop/testng/listeners/MethodListenerTest.java) → `listeners/` package
+
 - **`ITestListener`** ([`MyTestListener`](src/main/java/com/oleynik/qa/workshop/testng/listeners/MyTestListener.java)) — react to test start, success, failure, and skip events. Ideal for screenshot capture on failure.
 - **`IInvokedMethodListener`** ([`MyMethodListener`](src/main/java/com/oleynik/qa/workshop/testng/listeners/MyMethodListener.java)) — intercept every method invocation (including `@Before*` / `@After*`).
 - **`TestListenerAdapter`** ([`MyExtendedTestListener`](src/main/java/com/oleynik/qa/workshop/testng/listeners/MyExtendedTestListener.java)) — extend the adapter and override only the callbacks you need.
