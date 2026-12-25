@@ -281,7 +281,7 @@ Work through these topics in order; each builds on the previous one.
 
 ### 1. Basic assertions
 
-`AssertTest`
+[`AssertTest`](src/test/java/com/oleynik/qa/workshop/testng/general/AssertTest.java)
 
 Learn `assertEquals`, `assertTrue`, `assertNull`, `assertSame`, `assertNotSame`, and `fail`.
 
@@ -291,7 +291,7 @@ Learn `assertEquals`, `assertTrue`, `assertNull`, `assertSame`, `assertNotSame`,
 
 Understand the scopes of TestNG configuration methods: `@BeforeSuite` → `@BeforeTest` → `@BeforeClass` → `@BeforeMethod`, with the corresponding `@After*` callbacks. `@BeforeTest` belongs to an XML `<test>` block; `@BeforeMethod` runs before each test method.
 
-This example logs lifecycle callbacks. The fixture examples in the next topic show the state those callbacks can prepare. `LifecycleTest` runs its test methods in one thread to make the trace easier to follow; the rest of the workshop keeps its parallel defaults.
+This example logs lifecycle callbacks. The fixture examples in the next topic show the state those callbacks can prepare. [`LifecycleTest`](src/test/java/com/oleynik/qa/workshop/testng/general/LifecycleTest.java) runs its test methods in one thread to make the trace easier to follow; the rest of the workshop keeps its parallel defaults.
 
 ```bash
 ./mvnw clean test -Dtest=LifecycleTest
@@ -310,10 +310,10 @@ The examples use the same small [`ShoppingCart`](src/main/java/com/oleynik/qa/wo
 
 | Concept            | What it describes                                          | Example                                                                                            |
 |--------------------|------------------------------------------------------------|----------------------------------------------------------------------------------------------------|
-| **Fresh Fixture**  | State created separately for each test.                    | Every test gets a new empty `ShoppingCart`.                                                        |
-| **Shared Fixture** | A fixture, or part of it, reused by several tests.         | `SharedFixtureTest` creates one immutable price catalog per test-class instance in `@BeforeClass`. |
-| **Inline Setup**   | Preparation written directly inside the test method.       | `InlineFixtureTest` constructs the cart in each test.                                              |
-| **Implicit Setup** | Common preparation invoked automatically before each test. | `ImplicitFixtureTest` and `SharedFixtureTest` create their carts in `@BeforeMethod`.               |
+| **Fresh Fixture**  | State created separately for each test.                    | Every test gets a new empty [`ShoppingCart`](src/main/java/com/oleynik/qa/workshop/testng/model/ShoppingCart.java). |
+| **Shared Fixture** | A fixture, or part of it, reused by several tests.         | [`SharedFixtureTest`](src/test/java/com/oleynik/qa/workshop/testng/fixtures/SharedFixtureTest.java) creates one immutable price catalog per test-class instance in `@BeforeClass`. |
+| **Inline Setup**   | Preparation written directly inside the test method.       | [`InlineFixtureTest`](src/test/java/com/oleynik/qa/workshop/testng/fixtures/InlineFixtureTest.java) constructs the cart in each test. |
+| **Implicit Setup** | Common preparation invoked automatically before each test. | [`ImplicitFixtureTest`](src/test/java/com/oleynik/qa/workshop/testng/fixtures/ImplicitFixtureTest.java) and [`SharedFixtureTest`](src/test/java/com/oleynik/qa/workshop/testng/fixtures/SharedFixtureTest.java) create their carts in `@BeforeMethod`. |
 
 Fresh/Shared Fixture describes reuse; Inline/Implicit Setup describes how preparation is invoked.
 The first two classes compare the same cart scenarios with different setup locations.
@@ -323,7 +323,7 @@ The shared example combines reusable read-only reference data with a fresh mutab
 so tests do not depend on each other's changes or execution order.
 
 TestNG reuses a test-class instance across its methods. With the workshop's `parallel=methods` default, replacing a cart field in `@BeforeMethod` needs isolation.
-`ImplicitFixtureTest` and `SharedFixtureTest` use class-level `@Test(singleThreaded = true)`
+[`ImplicitFixtureTest`](src/test/java/com/oleynik/qa/workshop/testng/fixtures/ImplicitFixtureTest.java) and [`SharedFixtureTest`](src/test/java/com/oleynik/qa/workshop/testng/fixtures/SharedFixtureTest.java) use class-level `@Test(singleThreaded = true)`
 so their test methods run in one thread; `@BeforeMethod` still creates a fresh cart for each test.
 The global `methods/3` configuration is unchanged.
 
@@ -337,49 +337,49 @@ the matching `@After*` callback.
 
 ### 4. Exception testing
 
-`ExceptionTest`
+[`ExceptionTest`](src/test/java/com/oleynik/qa/workshop/testng/general/ExceptionTest.java)
 
 Use `expectedExceptions` and `expectedExceptionsMessageRegExp` on `@Test` to assert thrown exceptions.
 
 ### 5. Disabling & skipping tests
 
-`DisabledTest`
+[`DisabledTest`](src/test/java/com/oleynik/qa/workshop/testng/general/DisabledTest.java)
 
 Disable tests with `@Test(enabled = false)` or skip them dynamically by throwing `SkipException`.
 
 ### 6. Test descriptions
 
-`DescriptionTest`
+[`DescriptionTest`](src/test/java/com/oleynik/qa/workshop/testng/general/DescriptionTest.java)
 
 Add human-readable descriptions to tests with `@Test(description = "…")` for better report output.
 
 ### 7. Soft assertions
 
-`SoftAssertTest`
+[`SoftAssertTest`](src/test/java/com/oleynik/qa/workshop/testng/group/asserts/SoftAssertTest.java)
 
 Collect all assertion failures with `SoftAssert` before reporting — no early bail-out.
 
 ### 8. Assumptions
 
-`AssumeTest`
+[`AssumeTest`](src/test/java/com/oleynik/qa/workshop/testng/conditional/AssumeTest.java)
 
 Skip tests dynamically when preconditions aren't met using AssertJ's `assumeThat`.
 
 ### 9. Parameterized tests
 
-`StaticDataProviderTest`
+[`StaticDataProviderTest`](src/test/java/com/oleynik/qa/workshop/testng/ddt/StaticDataProviderTest.java)
 
 Drive one test method with multiple data rows using an inline `@DataProvider`.
 
 ### 10. Groups
 
-`GroupTest`
+[`GroupTest`](src/test/java/com/oleynik/qa/workshop/testng/grouping/GroupTest.java)
 
 Mark tests as `Smoke` or `Regression` and run subsets from the command line or via XML suites.
 
 ### 11. Suite & test-block lifecycle
 
-`SuiteAnnotationsTest`, `TestAnnotationsTest`
+[`SuiteAnnotationsTest`](src/test/java/com/oleynik/qa/workshop/testng/suites/SuiteAnnotationsTest.java), [`TestAnnotationsTest`](src/test/java/com/oleynik/qa/workshop/testng/suites/TestAnnotationsTest.java)
 
 See `@BeforeSuite` / `@AfterSuite` run once around the entire suite, and `@BeforeTest` / `@AfterTest` run once per `<test>` block in a `testng.xml` file. Having seen XML suites in step 10, the distinction between `@BeforeTest` and `@BeforeClass` now makes full sense — and this topic bridges directly into the Advanced Learning Path section.
 
@@ -419,15 +419,15 @@ These topics assume familiarity with TestNG basics.
 
 ### 1. Suite Lifecycle — Annotations vs. Listeners
 
-`SuiteAnnotationsTest`, `TestAnnotationsTest`, `SuiteListenerTest`, `ExecutionListenerTest` → `suites/` package
+[`SuiteAnnotationsTest`](src/test/java/com/oleynik/qa/workshop/testng/suites/SuiteAnnotationsTest.java), [`TestAnnotationsTest`](src/test/java/com/oleynik/qa/workshop/testng/suites/TestAnnotationsTest.java), [`SuiteListenerTest`](src/test/java/com/oleynik/qa/workshop/testng/suites/SuiteListenerTest.java), [`ExecutionListenerTest`](src/test/java/com/oleynik/qa/workshop/testng/suites/ExecutionListenerTest.java) → `suites/` package
 
 TestNG provides callbacks at suite scope and at the enclosing execution scope:
 
 | Strategy                       | Class                                           | When to use                                                                                                   |
 |--------------------------------|-------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
-| `@BeforeSuite` / `@AfterSuite` | `SuiteAnnotationsTest`                          | Simplest option; lives inside a test class                                                                    |
-| `ISuiteListener`               | `SuiteListenerTest` + `MySuiteListener`         | Infrastructure code outside the test hierarchy; fires per suite                                               |
-| `IExecutionListener`           | `ExecutionListenerTest` + `MyExecutionListener` | Fires once per TestNG execution, across all its suites; registrable via `@Listeners`, XML, or `ServiceLoader` |
+| `@BeforeSuite` / `@AfterSuite` | [`SuiteAnnotationsTest`](src/test/java/com/oleynik/qa/workshop/testng/suites/SuiteAnnotationsTest.java)                          | Simplest option; lives inside a test class |
+| `ISuiteListener`               | [`SuiteListenerTest`](src/test/java/com/oleynik/qa/workshop/testng/suites/SuiteListenerTest.java) + [`MySuiteListener`](src/main/java/com/oleynik/qa/workshop/testng/suites/MySuiteListener.java)         | Infrastructure code outside the test hierarchy; fires per suite |
+| `IExecutionListener`           | [`ExecutionListenerTest`](src/test/java/com/oleynik/qa/workshop/testng/suites/ExecutionListenerTest.java) + [`MyExecutionListener`](src/main/java/com/oleynik/qa/workshop/testng/suites/MyExecutionListener.java) | Fires once per TestNG execution, across all its suites; registrable via `@Listeners`, XML, or `ServiceLoader` |
 
 **Lifecycle callback order:**
 ```
@@ -446,9 +446,9 @@ IExecutionListener.onExecutionFinish()
 
 > **JUnit comparison:** JUnit Platform Suite API provides `@BeforeSuite` / `@AfterSuite` for a suite entry point. Jupiter's `@BeforeAll` / `@AfterAll` and `BeforeAllCallback` / `AfterAllCallback` have class-level scope; placing them in a base class or registering an extension through ServiceLoader does not make them suite-wide.
 
-**`@BeforeTest` / `@AfterTest`** (`TestAnnotationsTest`) fire once per `<test>` XML element — coarser than `@BeforeClass` but finer than `@BeforeSuite`. They are TestNG-specific and have no direct JUnit 5 counterpart.
+**`@BeforeTest` / `@AfterTest`** ([`TestAnnotationsTest`](src/test/java/com/oleynik/qa/workshop/testng/suites/TestAnnotationsTest.java)) fire once per `<test>` XML element — coarser than `@BeforeClass` but finer than `@BeforeSuite`. They are TestNG-specific and have no direct JUnit 5 counterpart.
 
-**`IExecutionListener`** can be registered via `@Listeners` on a test class, in the `<listeners>` block of `testng.xml`, or via `ServiceLoader`. This Workshop uses XML registration for `MyExecutionListener` so it reliably wraps every suite in the demo run:
+**`IExecutionListener`** can be registered via `@Listeners` on a test class, in the `<listeners>` block of `testng.xml`, or via `ServiceLoader`. This Workshop uses XML registration for [`MyExecutionListener`](src/main/java/com/oleynik/qa/workshop/testng/suites/MyExecutionListener.java) so it reliably wraps every suite in the demo run:
 
 ```xml
 <suite name="SuitesDemo" parallel="none">
@@ -469,7 +469,7 @@ Run the full suites demo:
 
 ### 2. Groups, `@BeforeGroups` / `@AfterGroups`
 
-`GroupTest` → `grouping/` package  
+[`GroupTest`](src/test/java/com/oleynik/qa/workshop/testng/grouping/GroupTest.java) → `grouping/` package\
 Assign tests to named groups. Use `@BeforeGroups` and `@AfterGroups` for group-scoped setup/teardown.  
 Run groups from the command line:
 
@@ -492,26 +492,26 @@ Or target a specific XML suite that filters by group:
 
 ### 3. Test Dependencies
 
-`DependenciesTest` → `dependencies/` package  
+[`DependenciesTest`](src/test/java/com/oleynik/qa/workshop/testng/dependencies/DependenciesTest.java) → `dependencies/` package\
 Chain tests so that a downstream test is skipped (not failed) when its upstream dependency fails, using `dependsOnMethods` or `dependsOnGroups`.
 
 ### 4. CSV & External Data Providers
 
-`DynamicDataProviderTest`, `OuterDataProviderTest` → `ddt/` package  
+[`DynamicDataProviderTest`](src/test/java/com/oleynik/qa/workshop/testng/ddt/DynamicDataProviderTest.java), [`OuterDataProviderTest`](src/test/java/com/oleynik/qa/workshop/testng/ddt/OuterDataProviderTest.java) → `ddt/` package\
 - Load test data lazily from CSV files via an `Iterator`-based `@DataProvider`. Test data lives in `src/test/resources/numbers.csv`.
-- Separate data-provider logic into a dedicated `MyDataProvider` class and reference it with `dataProviderClass`.
-- Use the custom `@DataSource(path = "…")` annotation to bind a CSV file path to a test method at runtime.
+- Separate data-provider logic into a dedicated [`MyDataProvider`](src/main/java/com/oleynik/qa/workshop/testng/dataproviders/MyDataProvider.java) class and reference it with `dataProviderClass`.
+- Use the custom [`@DataSource(path = "…")`](src/main/java/com/oleynik/qa/workshop/testng/annotations/DataSource.java) annotation to bind a CSV file path to a test method at runtime.
 
 ### 5. Hamcrest matchers
 
-`HamcrestTest`
+[`HamcrestTest`](src/test/java/com/oleynik/qa/workshop/testng/general/HamcrestTest.java)
 
 Write expressive assertions with `assertThat`, `equalTo`, `is`, `closeTo`, `both…and`, and more.
 
 ### 6. Nested Test Classes
 
-`NestedTest` → `nested/` package  
-Group related scenarios (`Multiply`, `Divide`, `Add`) as public inner classes inside a parent class. Run them via `testnested.xml`:
+[`NestedTest`](src/test/java/com/oleynik/qa/workshop/testng/nested/NestedTest.java) → `nested/` package\
+Group related scenarios ([`Multiply`](src/test/java/com/oleynik/qa/workshop/testng/nested/NestedTest.java#L9), [`Divide`](src/test/java/com/oleynik/qa/workshop/testng/nested/NestedTest.java#L35), [`Add`](src/test/java/com/oleynik/qa/workshop/testng/nested/NestedTest.java#L53)) as public inner classes inside a parent class. Run them via `testnested.xml`:
 
 ```bash
 ./mvnw clean test -Dsurefire.suiteXmlFiles=src/test/resources/testnested.xml
@@ -520,7 +520,7 @@ Group related scenarios (`Multiply`, `Divide`, `Add`) as public inner classes in
 
 ### 7. Test Execution Order
 
-`ExecutionOrderTest` → `execution/order/` package  
+[`ExecutionOrderTest`](src/test/java/com/oleynik/qa/workshop/testng/execution/order/ExecutionOrderTest.java) → `execution/order/` package\
 Control test method scheduling with the `priority` attribute on `@Test`.
 TestNG schedules methods with lower values first. The default priority is `0`,
 and negative values are allowed.
@@ -530,21 +530,21 @@ the order in which TestNG schedules them.
 
 ### 8. Listeners
 
-`TestListenerTest`, `MethodListenerTest` → `listeners/` package  
-- **`ITestListener`** (`MyTestListener`) — react to test start, success, failure, and skip events. Ideal for screenshot capture on failure.  
-- **`IInvokedMethodListener`** (`MyMethodListener`) — intercept every method invocation (including `@Before*` / `@After*`).  
-- **`TestListenerAdapter`** (`MyExtendedTestListener`) — extend the adapter and override only the callbacks you need.  
+[`TestListenerTest`](src/test/java/com/oleynik/qa/workshop/testng/listeners/TestListenerTest.java), [`MethodListenerTest`](src/test/java/com/oleynik/qa/workshop/testng/listeners/MethodListenerTest.java) → `listeners/` package\
+- **`ITestListener`** ([`MyTestListener`](src/main/java/com/oleynik/qa/workshop/testng/listeners/MyTestListener.java)) — react to test start, success, failure, and skip events. Ideal for screenshot capture on failure.
+- **`IInvokedMethodListener`** ([`MyMethodListener`](src/main/java/com/oleynik/qa/workshop/testng/listeners/MyMethodListener.java)) — intercept every method invocation (including `@Before*` / `@After*`).
+- **`TestListenerAdapter`** ([`MyExtendedTestListener`](src/main/java/com/oleynik/qa/workshop/testng/listeners/MyExtendedTestListener.java)) — extend the adapter and override only the callbacks you need.
 Register the listeners shown here with `@Listeners` on a test class, as in
 `@Listeners(MyTestListener.class)`, or in the `<listeners>` block of `testng.xml`.
 
 ### 9. Retry Strategies
 
-`RetryTest` — `IRetryAnalyzer` + custom `@Retries(limit = N)` annotation applied per test method  
-`RetryTransformerTest` — `IAnnotationTransformer` (`RetryTransformer`) injects `RetryAnalyzer` globally for every test in the suite without touching test source code  
+[`RetryTest`](src/test/java/com/oleynik/qa/workshop/testng/retry/RetryTest.java) — `IRetryAnalyzer` + custom [`@Retries(limit = N)`](src/main/java/com/oleynik/qa/workshop/testng/annotations/Retries.java) annotation applied per test method\
+[`RetryTransformerTest`](src/test/java/com/oleynik/qa/workshop/testng/retry/RetryTransformerTest.java) — `IAnnotationTransformer` ([`RetryTransformer`](src/main/java/com/oleynik/qa/workshop/testng/listeners/RetryTransformer.java)) injects [`RetryAnalyzer`](src/main/java/com/oleynik/qa/workshop/testng/retry/RetryAnalyzer.java) globally for every test in the suite without touching test source code
 
 TestNG ignores `IAnnotationTransformer` registrations made via `@Listeners`
 because it needs the transformer before processing annotations. This example
-registers `RetryTransformer` in `testngretrylistener.xml`.
+registers [`RetryTransformer`](src/main/java/com/oleynik/qa/workshop/testng/listeners/RetryTransformer.java) in `testngretrylistener.xml`.
 
 Run the transformer-based retry suite:
 
@@ -595,7 +595,7 @@ All suite XML files live in `src/test/resources/`. They demonstrate:
 | `testng2.xml`             | Run a fixed set of classes in parallel                                    |
 | `testnggroups1.xml`       | Groups-of-groups — combine named groups under one alias                   |
 | `testnggroups2.xml`       | Include only the `Smoke` group                                            |
-| `testngretrylistener.xml` | Register `RetryTransformer` listener globally                             |
+| `testngretrylistener.xml` | Register [`RetryTransformer`](src/main/java/com/oleynik/qa/workshop/testng/listeners/RetryTransformer.java) listener globally |
 | `testnested.xml`          | Run all tests from a package (including inner classes)                    |
 | `testngsuites.xml`        | `ISuiteListener` + `IExecutionListener` + suite lifecycle annotations     |
 
