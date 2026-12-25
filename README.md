@@ -221,7 +221,7 @@ target/                              # Generated Maven output
 .gitattributes                       # Wrapper script line endings
 .gitignore                           # Generated output, caches, and IDE exclusions
 AGENTS.md                            # AI agent instructions and verification commands
-build.gradle                         # Java 21, dependencies, test, suiteTest, and local publication
+build.gradle                         # Java 21, dependencies, and test tasks (test, suiteTest)
 gradlew                              # Gradle Wrapper for Unix
 gradlew.bat                          # Gradle Wrapper for Windows
 LICENSE                              # MIT license
@@ -448,7 +448,7 @@ IExecutionListener.onExecutionFinish()
 
 **`@BeforeTest` / `@AfterTest`** (`TestAnnotationsTest`) fire once per `<test>` XML element — coarser than `@BeforeClass` but finer than `@BeforeSuite`. They are TestNG-specific and have no direct JUnit 5 counterpart.
 
-**`IExecutionListener`** extends `ITestNGListener`, so it can be registered via `@Listeners` on a test class, in the `<listeners>` block of a `testng.xml`, or auto-detected via `ServiceLoader`. The "XML only, `@Listeners` is ignored" restriction applies to `IAnnotationTransformer`, not to `IExecutionListener`. This Workshop uses XML registration for `MyExecutionListener` so it reliably wraps every suite in the demo run:
+**`IExecutionListener`** extends `ITestNGListener`, so it can be registered via `@Listeners` on a test class, in the `<listeners>` block of a `testng.xml`, or auto-detected via `ServiceLoader`. TestNG ignores `IAnnotationTransformer` registrations made via `@Listeners` because it needs the transformer before it processes annotations. This Workshop uses XML registration for `MyExecutionListener` so it reliably wraps every suite in the demo run:
 
 ```xml
 <suite name="SuitesDemo" parallel="none">
@@ -521,7 +521,12 @@ Group related scenarios (`Multiply`, `Divide`, `Add`) as public inner classes in
 ### 7. Test Execution Order
 
 `ExecutionOrderTest` → `execution/order/` package  
-Control method execution order with the `priority` attribute on `@Test` (lower value = earlier execution). Methods without a priority run before prioritized ones.
+Control test method scheduling with the `priority` attribute on `@Test`.
+TestNG schedules methods with lower values first. The default priority is `0`,
+and negative values are allowed.
+
+With parallel execution enabled, tests can finish in a different order from
+the order in which TestNG schedules them.
 
 ### 8. Listeners
 
@@ -770,17 +775,18 @@ Open `build/reports/tests/test/index.html`.
 
 ## 🧩 Supported Versions
 
-| Library               | Version used |
-|-----------------------|--------------|
-| TestNG                | `7.13.0`     |
-| AssertJ               | `3.27.7`     |
-| Hamcrest              | `3.0`        |
-| Lombok                | `1.18.48`    |
-| OpenCSV               | `5.12.0`     |
-| SLF4J                 | `2.0.20`     |
-| Maven Surefire Plugin | `3.5.6`      |
-| Gradle Wrapper        | `9.6.0`      |
-| Java `--release`      | `21`         |
+| Component                          | Version used |
+|------------------------------------|--------------|
+| TestNG                             | `7.13.0`     |
+| AssertJ                            | `3.27.7`     |
+| Hamcrest                           | `3.0`        |
+| Lombok                             | `1.18.48`    |
+| OpenCSV                            | `5.12.0`     |
+| SLF4J                              | `2.0.20`     |
+| Maven Surefire Plugin              | `3.5.6`      |
+| Maven Wrapper (Maven distribution) | `3.9.12`     |
+| Gradle Wrapper                     | `9.6.0`      |
+| Java `--release`                   | `21`         |
 
 [⬆ Back to Table of Contents](#-table-of-contents)
 
@@ -861,9 +867,9 @@ All files cover:
 - Full tech stack and versions
 - `src/main` and `src/test` package breakdown with class inventory
 - Naming conventions (`snake_case` test methods, `PascalCase` classes)
-- TestNG-specific rules (e.g. `IExecutionListener` can be registered via `@Listeners`, XML, or `ServiceLoader` — unlike `IAnnotationTransformer`, which requires XML)
+- TestNG-specific rules (e.g. `@Listeners` supports `IExecutionListener` and ignores `IAnnotationTransformer`)
 - Thread-safety constraints (`parallel=methods`, `threadCount=3` enabled by default)
-- All run commands including Maven Wrapper
+- Build and test commands for both Maven and Gradle Wrappers
 
 [⬆ Back to Table of Contents](#-table-of-contents)
 
@@ -897,6 +903,7 @@ All files cover:
 
 - [**Java Download**](https://www.oracle.com/java/technologies/downloads/)
 - [**Maven Download**](https://maven.apache.org/download.cgi)
+- [**Gradle Download**](https://gradle.org/releases/)
 - [**TestNG Releases**](https://github.com/testng-team/testng/releases)
 - [**JUnit 6 Released — Clean-Up, Modernization & Minimal Disruption**](https://medium.com/@andrei.oleynik/junit-6-released-clean-up-modernization-minimal-disruption-d3ecf11b64ad)
 - [**What Is a Test Fixture in JUnit, and Why Is @BeforeEach Not a Fixture?**](https://medium.com/@andrei.oleynik/what-is-a-test-fixture-in-junit-and-why-is-beforeeach-not-the-fixture-53f5c750270e)
