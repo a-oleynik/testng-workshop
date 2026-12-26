@@ -1,5 +1,5 @@
 # TestNG 7 Workshop Examples
-[![Java CI with Maven](https://github.com/a-oleynik/testng-workshop/actions/workflows/maven.yml/badge.svg)](https://github.com/a-oleynik/testng-workshop/actions/workflows/maven.yml)
+[![TestNG regression](https://github.com/a-oleynik/testng-workshop/actions/workflows/maven.yml/badge.svg)](https://github.com/a-oleynik/testng-workshop/actions/workflows/maven.yml)
 [![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://www.oracle.com/java/)
 [![Maven](https://img.shields.io/badge/Maven-3.9+-blue.svg)](https://maven.apache.org/)
 [![Gradle](https://img.shields.io/badge/Gradle-9.6.0-02303A.svg)](https://gradle.org/)
@@ -147,7 +147,10 @@ commands you run. The [Feature Map](#-feature-map) lists the test classes for ea
 ```text
 .github/
 ├── workflows/
-│   └── maven.yml                    # GitHub Actions CI — all tests and optional group selection
+│   ├── maven-groups.yml             # Manual TestNG group run
+│   ├── maven-tests.yml              # Reusable Maven test and report workflow
+│   ├── maven.yml                    # Manual full TestNG regression run
+│   └── pr-compile.yml               # Pull request and merge queue compilation
 └── copilot-instructions.md          # GitHub Copilot workspace instructions
 .gradle/                             # Generated local Gradle cache
 .junie/
@@ -824,46 +827,30 @@ Open `build/reports/tests/test/index.html`.
 
 ## 🚦 CI / CD
 
-This project uses **GitHub Actions** with a manually triggered workflow.
+GitHub Actions uses the Maven Wrapper with Temurin Java 21.
 
-### Workflow — `maven.yml`
+| Workflow | Trigger | Maven command |
+|----------|---------|---------------|
+| **TestNG regression** (`maven.yml`) | Manual; no inputs | `./mvnw -B clean test` |
+| **TestNG by group** (`maven-groups.yml`) | Manual; requires a `groups` input | `./mvnw -B clean test "-Dgroups=$TEST_GROUPS"` |
+| **Pull request compilation** (`pr-compile.yml`) | Pull requests and merge queue checks | `./mvnw -B clean test-compile` |
 
-Triggered manually from **Actions → Run workflow** on GitHub.
-
-| Input    | Required | Description                                                                                   |
-|----------|----------|-----------------------------------------------------------------------------------------------|
-| `groups` | No       | Group filter for the by-group job (e.g. `Smoke`, `Regression`). Leave empty to skip that job. |
-
-### Jobs
-
-| Job          | Name                   | Runs when                             | Maven command                            | Equivalent Gradle command                                   |
-|--------------|------------------------|---------------------------------------|------------------------------------------|-------------------------------------------------------------|
-| `regression` | Regression — all tests | Always                                | `./mvnw -B clean test`                   | `./gradlew --no-daemon clean test`                          |
-| `by-group`   | By group — `{groups}`  | Only when `groups` input is filled in | `./mvnw -B clean test -Dgroups={groups}` | `./gradlew --no-daemon clean test -PincludeGroups={groups}` |
-
-The current workflow executes Maven. The Gradle column gives the equivalent local/CI commands;
-it does not change the workflow or its artifact paths.
-
-Each job uploads two artifacts after completion — including on failure (`if: always()`):
-
-| Artifact                                           | Source path                | Contents                                                                |
-|----------------------------------------------------|----------------------------|-------------------------------------------------------------------------|
-| `testng-reports` / `testng-reports-{groups}`       | `target/surefire-reports/` | Full HTML report — open `index.html` in a browser                       |
-| `junit-xml-results` / `junit-xml-results-{groups}` | `target/surefire-reports/` | Raw JUnit XML files — compatible with CI dashboards and report parsers  |
+Both manual workflows call `maven-tests.yml`. The compilation workflow compiles main and test sources without running tests. Gradle is available locally but is not run by these workflows.
 
 ### How to trigger
 
 1. Go to the **Actions** tab on GitHub
-2. Select **Java CI with Maven** in the left panel
+2. Select **TestNG regression** for all tests or **TestNG by group** for selected groups
 3. Click **Run workflow**
-4. Optionally fill in the **`groups`** field (e.g. `Smoke`) to also run the by-group job
+4. For **TestNG by group**, enter `Smoke` or a comma-separated list such as `Smoke,Regression`
 5. Click **Run workflow**
 
 ### Downloading the reports
 
-1. Click the completed workflow run
-2. Scroll to **Artifacts** → download **`testng-reports`** (HTML) or **`junit-xml-results`** (XML)
-3. Open `index.html` (from the TestNG report) in a browser
+Each test run attempts to upload `target/surefire-reports/` as a single **`testng-reports`** artifact, even if tests fail. Reports are retained for 14 days. If no report files were generated, the upload step warns rather than failing.
+
+1. Open the completed test workflow run and download **`testng-reports`** under **Artifacts**.
+2. Extract the archive and open `index.html` in a browser, or use the `TEST-*.xml` files with a report parser.
 
 ### Generating the report locally
 

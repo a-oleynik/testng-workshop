@@ -1,0 +1,50 @@
+name: Run TestNG tests
+on:
+  workflow_call:
+    inputs:
+      by-group:
+        type: boolean
+        default: false
+      groups:
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: temurin
+          cache: maven
+      - name: Run TestNG tests
+        shell: bash
+        env:
+          BY_GROUP: ${{ inputs.by-group }}
+          TEST_GROUPS: ${{ inputs.groups }}
+        run: |
+          args=()
+          if [[ "$BY_GROUP" == true ]]; then
+            if ! [[ "$TEST_GROUPS" =~ [^,[:space:]] ]]; then
+              echo "::error::Specify at least one TestNG group."
+              exit 1
+            fi
+            args+=("-Dgroups=$TEST_GROUPS")
+          fi
+          chmod +x mvnw
+          ./mvnw -B clean test "${args[@]}"
+      - name: Upload Surefire reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: testng-reports
+          path: target/surefire-reports/
+          retention-days: 14
+          if-no-files-found: warn
