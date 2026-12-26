@@ -30,8 +30,8 @@ Keep dependency versions aligned between `pom.xml` and `build.gradle`.
 ## How to build and verify
 
 ```bash
-# Compile everything
-mvn clean compile
+# Compile main and test sources without running tests
+mvn clean test-compile
 
 # Run all tests (parallel, threadCount=3)
 mvn clean test
@@ -58,11 +58,13 @@ mvn clean test
 .\mvnw.cmd clean test    # Windows PowerShell
 ```
 
-**Always run `mvn clean test` after any code change to verify nothing is broken.**
+Use `mvn clean test-compile` for a compilation-only check, matching the pull request and merge queue CI check. **Always run `mvn clean test` after any code change; it also checks compilation.**
 
 Gradle is an additional option. In Windows PowerShell:
 
 ```powershell
+.\mvnw.cmd clean test-compile  # Maven Wrapper equivalent of the CI check
+.\gradlew.bat clean testClasses  # Gradle compilation-only equivalent
 .\gradlew.bat clean test
 .\gradlew.bat test '-PincludeGroups=Smoke,Regression'
 .\gradlew.bat test '-PexcludeGroups=Smoke'

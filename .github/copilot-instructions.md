@@ -126,9 +126,12 @@ attached with `@Listeners` on a test class, declared in the `<listeners>` block 
 (`META-INF/services/org.testng.ITestNGListener`). The "XML-only, `@Listeners` is ignored"
 restriction applies to `IAnnotationTransformer`, not to `IExecutionListener`.
 
-## Running Tests
+## Compiling and Running Tests
 
 ```bash
+# Compile main and test sources without running tests
+mvn clean test-compile
+
 # All tests
 mvn clean test
 
@@ -149,9 +152,11 @@ mvn clean test -Dsurefire.suiteXmlFiles=src/test/resources/testng1.xml
 .\mvnw.cmd clean test    # Windows PowerShell
 ```
 
-Always run `mvn clean test` after code changes. Gradle is an additional option; in Windows PowerShell:
+Use `mvn clean test-compile` for a compilation-only check, matching the pull request and merge queue CI check. Always run `mvn clean test` after code changes; it also checks compilation. Gradle is an additional option; in Windows PowerShell:
 
 ```powershell
+.\mvnw.cmd clean test-compile  # Maven Wrapper equivalent of the CI check
+.\gradlew.bat clean testClasses  # Gradle compilation-only equivalent
 .\gradlew.bat clean test
 .\gradlew.bat test '-PincludeGroups=Smoke,Regression'
 .\gradlew.bat test '-PexcludeGroups=Smoke'

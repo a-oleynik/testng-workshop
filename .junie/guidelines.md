@@ -135,6 +135,9 @@ All documented directory/file trees and source-layout inventories, including lay
 ## How to Run
 
 ```bash
+# Compile main and test sources without running tests
+mvn clean test-compile
+
 # All tests (parallel, threadCount=3)
 mvn clean test
 
@@ -162,9 +165,11 @@ mvn clean test
 # → target/surefire-reports/index.html
 ```
 
-Always run `mvn clean test` after code changes. Gradle is an additional option; in Windows PowerShell:
+Use `mvn clean test-compile` for a compilation-only check, matching the pull request and merge queue CI check. Always run `mvn clean test` after code changes; it also checks compilation. Gradle is an additional option; in Windows PowerShell:
 
 ```powershell
+.\mvnw.cmd clean test-compile  # Maven Wrapper equivalent of the CI check
+.\gradlew.bat clean testClasses  # Gradle compilation-only equivalent
 .\gradlew.bat clean test
 .\gradlew.bat test '-PincludeGroups=Smoke,Regression'
 .\gradlew.bat test '-PexcludeGroups=Smoke'
