@@ -839,7 +839,7 @@ Triggered manually from **Actions → Run workflow** on GitHub.
 | Job          | Name                   | Runs when                             | Maven command                            | Equivalent Gradle command                                   |
 |--------------|------------------------|---------------------------------------|------------------------------------------|-------------------------------------------------------------|
 | `regression` | Regression — all tests | Always                                | `./mvnw -B clean test`                   | `./gradlew --no-daemon clean test`                          |
-| `by-group`   | By group — `{groups}`  | Only when `groups` input is filled in | `./mvnw -B clean test -Dgroups={groups}` | `./gradlew --no-daemon clean test -PincludeGroups={groups}` |
+| `by-group`   | By group — `{groups}`  | Only when `groups` input is filled in | `./mvnw -B clean test "-Dgroups={groups}"` | `./gradlew --no-daemon clean test -PincludeGroups={groups}` |
 
 The current workflow executes Maven. The Gradle column gives the equivalent local/CI commands;
 it does not change the workflow or its artifact paths.
