@@ -1,0 +1,19 @@
+name: TestNG by group
+run-name: 'TestNG groups — ${{ inputs.groups }}'
+on:
+  workflow_dispatch:
+    inputs:
+      groups:
+        description: 'TestNG groups (e.g. Smoke or Smoke,Regression)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  by-group:
+    uses: ./.github/workflows/maven-tests.yml
+    with:
+      groups: ${{ inputs.groups }}
+      by-group: true

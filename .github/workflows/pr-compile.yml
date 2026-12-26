@@ -1,0 +1,25 @@
+name: Pull request compilation
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    name: Maven test-compile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: temurin
+          cache: maven
+      - name: Compile main and test sources
+        run: |
+          chmod +x mvnw
+          ./mvnw -B clean test-compile
